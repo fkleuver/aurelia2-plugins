@@ -11,11 +11,19 @@ export class Outclick implements ICustomAttributeViewModel {
     }
 
     attached() {
-        document.addEventListener('click', this.handleClick);
+        const doc = this.element?.ownerDocument ?? (globalThis as { document?: Document }).document;
+        if (!doc?.addEventListener) {
+            return;
+        }
+        doc.addEventListener('click', this.handleClick);
     }
 
     detached() {
-        document.removeEventListener('click', this.handleClick);
+        const doc = this.element?.ownerDocument ?? (globalThis as { document?: Document }).document;
+        if (!doc?.removeEventListener) {
+            return;
+        }
+        doc.removeEventListener('click', this.handleClick);
     }
 
     handleClick = event => {
